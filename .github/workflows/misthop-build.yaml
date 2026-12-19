@@ -2,6 +2,11 @@ name: build-misthop
 
 on:
   workflow_dispatch:
+    inputs:
+      platforms:
+        description: 'Comma-separated platforms (android,windows,macos or all)'
+        required: false
+        default: 'all'
 
 permissions:
   contents: write
@@ -16,6 +21,7 @@ env:
 jobs:
   build:
     name: Build ${{ matrix.platform }} ${{ matrix.arch }}
+    if: ${{ (github.event.inputs.platforms || 'all') == 'all' || contains(github.event.inputs.platforms, matrix.platform) }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
