@@ -21,19 +21,11 @@ env:
 jobs:
   build:
     name: Build ${{ matrix.platform }} ${{ matrix.arch }}
-    if: ${{ (github.event.inputs.platforms || 'all') == 'all' || contains(github.event.inputs.platforms, matrix.platform) }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - platform: android
-            os: ubuntu-latest
-            arch: arm64
-          - platform: windows
-            os: windows-2022
-            arch: amd64
-            flutter-channel: master
           - platform: macos
             os: macos-latest
             arch: arm64
